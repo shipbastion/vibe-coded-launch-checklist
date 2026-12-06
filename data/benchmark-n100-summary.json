@@ -1,0 +1,196 @@
+{
+  "dataset_name": "2026 ShipBastion 100 Indie & AI-Built Web Apps Security, DMARC & AI Search Benchmark",
+  "version": "2026.12",
+  "published_date": "2026-12-06",
+  "sample_size": 100,
+  "anonymized": true,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "canonical_url": "https://shipbastion.com/benchmarks/100-indie-apps",
+  "attribution": "ShipBastion Research (https://shipbastion.com/benchmarks/100-indie-apps)",
+  "methodology": {
+    "collection_mode": "Passive, read-only HTTP response headers, TLS 443 socket verification, DNS SPF/DKIM/DMARC resolution, public JS bundle/source-map audit, and /robots.txt + /llms.txt AI search probe. Zero invasive payloads or authenticated fuzzing.",
+    "cohort_description": "100 newly launched standalone indie SaaS and AI-built web applications (Next.js, Vite, Lovable, Bolt, Cursor, Supabase) sampled from live public launches (Show HN standalone root domains, points >= 5).",
+    "selection_funnel": {
+      "raw_launches_scanned": 600,
+      "excluded_shared_paas_or_platform": 253,
+      "excluded_non_root_subpath": 91,
+      "excluded_no_url_or_invalid": 8,
+      "excluded_duplicate_apex": 1,
+      "unique_root_candidates": 247,
+      "candidates_probed": 104,
+      "excluded_unlive_or_non_html": 4,
+      "final_audited_cohort": 100
+    }
+  },
+  "headline_findings": {
+    "missing_enforcing_dmarc_pct": 77,
+    "missing_llms_txt_or_ai_search_signals_pct": 61,
+    "zero_core_security_headers_pct": 40,
+    "legacy_tls_or_missing_hsts_preload_pct": 34,
+    "exposed_sourcemap_or_client_bundle_leaks_pct": 29,
+    "pass_all_4_pillars_pct": 3,
+    "indie_median_composite_score": 51,
+    "top_3_pct_cohort_composite_score": 92
+  },
+  "pillar_score_matrix": [
+    {
+      "pillar": "Web Security & JS Bundles",
+      "shipbastion_module": "VibeShield",
+      "indie_median_score": 54,
+      "top_3_pct_score": 94,
+      "gap_points": 40,
+      "median_failure_pattern": "0-2 headers, exposed .js.map bundles, unguarded anon Supabase/Firebase tables",
+      "top_cohort_standard": "Strict CSP + HSTS preload, source maps disabled, zero client secrets, RLS locked"
+    },
+    {
+      "pillar": "Email Auth (SPF / DKIM / DMARC)",
+      "shipbastion_module": "InboxShield",
+      "indie_median_score": 38,
+      "top_3_pct_score": 96,
+      "gap_points": 58,
+      "median_failure_pattern": "No _dmarc or p=none, unflattened SPF > 10 lookups, missing MTA-STS",
+      "top_cohort_standard": "p=quarantine/reject, aligned DKIM + SPF <= 10 lookups, clean across 20+ DNSBLs"
+    },
+    {
+      "pillar": "AI Search / GEO (llms.txt + WAF)",
+      "shipbastion_module": "CiteReady",
+      "indie_median_score": 44,
+      "top_3_pct_score": 91,
+      "gap_points": 47,
+      "median_failure_pattern": "No /llms.txt (or HTML 200 soft-404), WAF 403 blocking AI search crawlers",
+      "top_cohort_standard": "Clean /llms.txt + JSON-LD entity graph, GPTBot/ClaudeBot/PerplexityBot/OAI-SearchBot allowed"
+    },
+    {
+      "pillar": "TLS, Brand & Transport Hygiene",
+      "shipbastion_module": "BrandShield",
+      "indie_median_score": 68,
+      "top_3_pct_score": 95,
+      "gap_points": 27,
+      "median_failure_pattern": "Missing HSTS preload, inconsistent redirects, unclaimed package/org handles",
+      "top_cohort_standard": "TLS 1.3 + HSTS preload, clean canonical redirects, primary domains & handles secured"
+    }
+  ],
+  "email_authentication_breakdown": {
+    "mx_present_pct": 72,
+    "spf_present_pct": 69,
+    "spf_missing_pct": 31,
+    "spf_qualifiers_pct": {
+      "softfail_tilde_all": 58,
+      "missing": 31,
+      "hardfail_minus_all": 9,
+      "redirect": 1,
+      "neutral_question_all": 1
+    },
+    "dmarc_policy_pct": {
+      "missing": 44,
+      "p_none_monitor_only": 33,
+      "p_quarantine": 13,
+      "p_reject": 10
+    },
+    "dmarc_enforced_quarantine_or_reject_pct": 23,
+    "dmarc_missing_or_unenforced_pct": 77,
+    "dmarc_has_rua_reporting_pct": 30,
+    "spoof_protected_spf_plus_enforced_dmarc_pct": 17
+  },
+  "security_headers_and_transport_breakdown": {
+    "http_redirects_to_https_pct": 83,
+    "serves_plaintext_http_200_pct": 15,
+    "hsts_present_pct": 38,
+    "hsts_strong_1yr_plus_pct": 34,
+    "hsts_preload_pct": 5,
+    "csp_present_pct": 25,
+    "x_frame_options_present_pct": 26,
+    "clickjacking_protected_pct": 33,
+    "x_content_type_options_nosniff_pct": 43,
+    "referrer_policy_present_pct": 39,
+    "permissions_policy_present_pct": 16,
+    "core_5_header_score_distribution": {
+      "0_of_5": 40,
+      "1_of_5": 15,
+      "2_of_5": 11,
+      "3_of_5": 8,
+      "4_of_5": 13,
+      "5_of_5": 13
+    },
+    "avg_core_header_score_of_5": 1.78,
+    "by_hosting_provider": {
+      "Cloudflare": {
+        "domains": 43,
+        "hsts_pct": 25.6,
+        "csp_pct": 27.9,
+        "clickjacking_pct": 32.6,
+        "nosniff_pct": 53.5,
+        "referrer_policy_pct": 46.5,
+        "avg_header_score_of_5": 1.86
+      },
+      "Vercel": {
+        "domains": 12,
+        "hsts_pct": 100.0,
+        "csp_pct": 16.7,
+        "clickjacking_pct": 16.7,
+        "nosniff_pct": 25.0,
+        "referrer_policy_pct": 25.0,
+        "avg_header_score_of_5": 1.83
+      },
+      "GitHub Pages": {
+        "domains": 12,
+        "hsts_pct": 0.0,
+        "csp_pct": 0.0,
+        "clickjacking_pct": 0.0,
+        "nosniff_pct": 0.0,
+        "referrer_policy_pct": 0.0,
+        "avg_header_score_of_5": 0.0
+      },
+      "Nginx (Self-hosted/VPS)": {
+        "domains": 8,
+        "hsts_pct": 37.5,
+        "csp_pct": 12.5,
+        "clickjacking_pct": 25.0,
+        "nosniff_pct": 37.5,
+        "referrer_policy_pct": 25.0,
+        "avg_header_score_of_5": 1.38
+      },
+      "Other / CloudFront / Fly / Netlify / Railway": {
+        "domains": 25,
+        "notes": "Aggregated remaining hosts (Other/Undisclosed: 13, AWS CloudFront: 3, Fly.io: 2, Netlify: 2, Apache: 1, Caddy: 1, Railway: 1, GCP/Envoy: 1, Fastly: 1)"
+      }
+    }
+  },
+  "ai_search_and_geo_breakdown": {
+    "robots_txt_present_pct": 77,
+    "robots_txt_declares_sitemap_pct": 58,
+    "sitemap_xml_present_pct": 60,
+    "llms_txt_missing_or_incomplete_signals_pct": 61,
+    "llms_txt_spa_html_soft_404_pct": 8,
+    "schema_json_ld_present_pct": 45,
+    "schema_json_ld_missing_pct": 55,
+    "og_image_missing_pct": 32,
+    "canonical_link_present_pct": 62,
+    "crawler_robots_allow_pct": {
+      "OAI-SearchBot": 100,
+      "PerplexityBot": 100,
+      "GPTBot": 94,
+      "ClaudeBot": 94
+    }
+  },
+  "cohort_tld_distribution_top_6": {
+    ".com": 42,
+    ".ai": 11,
+    ".org": 9,
+    ".io": 9,
+    ".app": 8,
+    ".dev": 6,
+    "other_tlds": 15
+  },
+  "free_verification_tools": {
+    "full_benchmark": "https://shipbastion.com/benchmarks/100-indie-apps",
+    "supabase_rls_checker": "https://shipbastion.com/tools/supabase-rls-checker",
+    "sourcemap_checker": "https://shipbastion.com/tools/sourcemap-checker",
+    "security_headers_checker": "https://shipbastion.com/tools/headers",
+    "ai_crawler_check": "https://shipbastion.com/tools/ai-crawler-check",
+    "spf_flattener": "https://shipbastion.com/tools/spf-flattener",
+    "dmarc_analyzer": "https://shipbastion.com/tools/dmarc-analyzer",
+    "email_header_analyzer": "https://shipbastion.com/tools/header-analyzer"
+  }
+}

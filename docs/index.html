@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Vibe-Coded &amp; Indie SaaS Pre-Launch Security, DMARC &amp; AI Search Checklist · ShipBastion</title>
+  <meta name="description" content="Open-source MIT pre-launch security, Supabase RLS, DMARC &amp; /llms.txt checklist backed by ShipBastion's N=100 indie SaaS benchmark (77% fail DMARC, 61% lack /llms.txt, 40% ship 0/5 security headers, only 3% pass all 4 pillars)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 Vibe-Coded &amp; Indie SaaS Pre-Launch Security, DMARC &amp; AI Search Checklist" />
+  <meta property="og:description" content="MIT copy-paste Cursor rules, GitHub Actions CI gate, hardened Next.js/Vercel/Supabase RLS templates, and CC BY 4.0 N=100 empirical benchmark data." />
+  <meta property="og:url" content="https://shipbastion.github.io/vibe-coded-launch-checklist/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ShipBastion" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%233730A3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath fill='%23FFF' d='M7.25 6.65h3.75v2.75h3.125V6.65h3.75v2.75h3.125V6.65h3.75v7.8c0 5.38-3.69 9.56-8.75 10.95-5.06-1.39-8.75-5.57-8.75-10.95V6.65z'/%3E%3Ccircle cx='16' cy='16.5' r='2.95' fill='%234F46E5'/%3E%3Cpath fill='none' stroke='%23FFF' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round' d='M14.65 16.6l.95.95 1.85-2'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "2026 Vibe-Coded & Indie SaaS Pre-Launch Security, DMARC & AI Search Checklist",
+        "description": "MIT open-source pre-launch hardening checklist, Cursor rules, GitHub Action workflow, and hardened Next.js, Vercel, Supabase RLS, and /llms.txt templates backed by ShipBastion's N=100 empirical benchmark.",
+        "url": "https://shipbastion.github.io/vibe-coded-launch-checklist/",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": {
+          "@type": "Organization",
+          "name": "ShipBastion",
+          "url": "https://shipbastion.com",
+          "sameAs": [
+            "https://github.com/shipbastion",
+            "https://www.youtube.com/@ShipBastion",
+            "https://x.com/ShipBastion"
+          ]
+        },
+        "isBasedOn": "https://shipbastion.com/benchmarks/100-indie-apps"
+      },
+      {
+        "@type": "Dataset",
+        "name": "2026 ShipBastion 100 Indie & AI-Built Web Apps Security, DMARC & AI Search Benchmark (Summary)",
+        "description": "Anonymized N=100 passive pre-launch audit dataset: 77% fail enforcing DMARC, 61% lack /llms.txt, 40% ship 0/5 security headers, and only 3% pass all 4 launch pillars.",
+        "url": "https://shipbastion.com/benchmarks/100-indie-apps",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": true,
+        "creator": {
+          "@type": "Organization",
+          "name": "ShipBastion",
+          "url": "https://shipbastion.com"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://raw.githubusercontent.com/shipbastion/vibe-coded-launch-checklist/main/data/benchmark-n100-summary.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://raw.githubusercontent.com/shipbastion/vibe-coded-launch-checklist/main/data/benchmark-n100-summary.csv"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --accent-soft: #eef2ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --amber: #d97706;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none !important;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(900px 420px at 50% -80px, rgba(79, 70, 229, 0.09), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(79, 70, 229, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      max-width: 860px;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 18px;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .lang-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .lang-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .kpi-num.fail { color: var(--rose); }
+    .kpi-num.pass { color: var(--emerald); }
+    .kpi-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kpi-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+      font-size: 16px;
+    }
+
+    /* Two-column Benchmark Panel */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .bar-row { margin-bottom: 14px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .bar-meta span:last-child { font-variant-numeric: tabular-nums; }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f43f5e, #e11d48);
+    }
+    .bar-fill.pass { background: linear-gradient(90deg, #10b981, #059669); }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .badge-median { background: var(--rose-soft); color: var(--rose); }
+    .badge-top { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-gap { background: var(--accent-soft); color: var(--accent); }
+
+    /* Pillar Checklist Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pillar-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .pillar-score {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+    }
+    .check-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .check-list code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: #f1f5f9;
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .pillar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Code Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .code-shell {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.65;
+    }
+    .code-pane { display: none; }
+    .code-pane.active { display: block; }
+
+    /* Free Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tool-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .tool-cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Ecosystem & Videos */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .eco-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .eco-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .eco-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-secondary); }
+    .video-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .video-list a {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+    }
+    .video-list a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a { color: var(--ink-secondary); font-weight: 500; }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .tools-grid, .eco-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid, .pillars-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .tools-grid, .eco-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="https://shipbastion.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs>
+            <linearGradient id="sb-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5"/>
+              <stop offset="100%" stop-color="#3730A3"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#sb-bg)"/>
+          <path fill="#FFFFFF" d="M7.25 6.65h3.75v2.75h3.125V6.65h3.75v2.75h3.125V6.65h3.75v7.8c0 5.38-3.69 9.56-8.75 10.95-5.06-1.39-8.75-5.57-8.75-10.95V6.65z"/>
+          <circle cx="16" cy="16.5" r="2.95" fill="#4F46E5"/>
+          <path fill="none" stroke="#FFFFFF" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" d="M14.65 16.6l.95.95 1.85-2"/>
+        </svg>
+        <span>ShipBastion</span>
+        <span class="brand-tag">MIT Open Source</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#benchmark">N=100 Data</a>
+        <a href="#checklist">4-Pillar Checklist</a>
+        <a href="#templates">Drop-In Templates</a>
+        <a href="#tools">7 Free Tools</a>
+        <a href="https://github.com/shipbastion/vibe-coded-launch-checklist">GitHub Repo</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://shipbastion.com/benchmarks/100-indie-apps">Run Free 30s Audit →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">2026 Empirical Benchmark · N = 100 Indie &amp; AI-Built Apps</div>
+        <h1>The Vibe-Coded &amp; Indie SaaS Pre-Launch Security, DMARC &amp; AI Search Checklist</h1>
+        <p class="hero-sub">
+          <strong>ShipBastion</strong> — passive pre-launch security, Supabase RLS, DMARC &amp; AI search (<code>/llms.txt</code>) audit for indie SaaS &amp; AI-built apps. Copy-paste production configs, Cursor guardrails, and a 5-line GitHub Action backed by our live N=100 study.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://shipbastion.com/benchmarks/100-indie-apps">Compare Your Domain (Free, 30s)</a>
+          <a class="btn btn-secondary" href="https://github.com/shipbastion/vibe-coded-launch-checklist">Clone MIT Repo on GitHub</a>
+          <a class="btn btn-secondary" href="https://raw.githubusercontent.com/shipbastion/vibe-coded-launch-checklist/main/data/benchmark-n100-summary.json">Download N=100 JSON (CC BY 4.0)</a>
+        </div>
+        <div class="lang-strip" aria-label="Supported languages">
+          <span>Native 8-language support on ShipBastion:</span>
+          <span class="lang-pill">EN</span>
+          <span class="lang-pill">FR</span>
+          <span class="lang-pill">ES</span>
+          <span class="lang-pill">PT</span>
+          <span class="lang-pill">日本語</span>
+          <span class="lang-pill">한국어</span>
+          <span class="lang-pill">繁體中文</span>
+          <span class="lang-pill">简体中文</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num fail">77%</div>
+            <div class="kpi-title">Fail Enforcing DMARC</div>
+            <div class="kpi-desc">44% omit <code>_dmarc</code> entirely and 33% stay stuck on monitor-only <code>p=none</code>.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num fail">61%</div>
+            <div class="kpi-title">Lack /llms.txt &amp; AI Signals</div>
+            <div class="kpi-desc">Missing valid Markdown <code>/llms.txt</code> (including 8% SPA HTML 200 soft-404s).</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num fail">40%</div>
+            <div class="kpi-title">Ship 0/5 Security Headers</div>
+            <div class="kpi-desc">Zero HSTS, CSP, clickjacking defense, <code>nosniff</code>, or <code>Referrer-Policy</code>.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num pass">3%</div>
+            <div class="kpi-title">Pass All 4 Pillars</div>
+            <div class="kpi-desc">Top 3% score <strong>92+/100</strong> vs. the newly launched indie median of <strong>51/100</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <div class="container">
+        <div class="section-kicker">Empirical Evidence · CC BY 4.0 Dataset</div>
+        <h2>Where 100 newly launched indie &amp; AI-built apps actually fail</h2>
+        <p class="section-lead">
+          Passive, read-only audits across 100 standalone apps built with Next.js, Vite, Cursor, Lovable, Bolt, and Supabase. Full methodology and interactive live comparison at <a href="https://shipbastion.com/benchmarks/100-indie-apps">shipbastion.com/benchmarks/100-indie-apps</a>.
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Failure Distribution Across N = 100 Live Domains</h3>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Missing enforcing DMARC (none or p=none)</span><span>77%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:77%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Missing /llms.txt or AI search signals</span><span>61%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:61%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Ship 0/5 core HTTP security headers</span><span>40%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Legacy TLS / missing HSTS preload</span><span>34%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:34%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Exposed public .js.map / client bundle leaks</span><span>29%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:29%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Pass all 4 launch pillars together (92+/100)</span><span>3%</span></div>
+              <div class="bar-track"><div class="bar-fill pass" style="width:3%"></div></div>
+            </div>
+            <p style="margin:18px 0 0; font-size:12.5px; color:var(--ink-muted);">
+              Open summary data (CC BY 4.0):
+              <a href="https://github.com/shipbastion/vibe-coded-launch-checklist/blob/main/data/benchmark-n100-summary.json">JSON</a> ·
+              <a href="https://github.com/shipbastion/vibe-coded-launch-checklist/blob/main/data/benchmark-n100-summary.csv">CSV</a> ·
+              Canonical source: <a href="https://shipbastion.com/benchmarks/100-indie-apps">ShipBastion Research</a>.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>4-Pillar Matrix: Indie Median (51) vs. Top 3% (92+)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Launch Pillar</th>
+                  <th>Median</th>
+                  <th>Top 3%</th>
+                  <th>Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Web Security &amp; JS Bundles</strong></td>
+                  <td><span class="badge-num badge-median">54/100</span></td>
+                  <td><span class="badge-num badge-top">94/100</span></td>
+                  <td><span class="badge-num badge-gap">+40</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Email Auth (SPF/DKIM/DMARC)</strong></td>
+                  <td><span class="badge-num badge-median">38/100</span></td>
+                  <td><span class="badge-num badge-top">96/100</span></td>
+                  <td><span class="badge-num badge-gap">+58</span></td>
+                </tr>
+                <tr>
+                  <td><strong>AI Search / GEO (llms.txt)</strong></td>
+                  <td><span class="badge-num badge-median">44/100</span></td>
+                  <td><span class="badge-num badge-top">91/100</span></td>
+                  <td><span class="badge-num badge-gap">+47</span></td>
+                </tr>
+                <tr>
+                  <td><strong>TLS, Brand &amp; Transport</strong></td>
+                  <td><span class="badge-num badge-median">68/100</span></td>
+                  <td><span class="badge-num badge-top">95/100</span></td>
+                  <td><span class="badge-num badge-gap">+27</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="alt">
+      <div class="container">
+        <div class="section-kicker">Actionable Pre-Launch Gate</div>
+        <h2>The 4-Pillar Hardening Checklist</h2>
+        <p class="section-lead">
+          Close the +41-point median gap in under 15 minutes using copy-paste templates and zero-signup passive verifiers.
+        </p>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <h3 class="pillar-title">1. Web Security, SourceMaps &amp; Supabase RLS</h3>
+              <span class="pillar-score">54 → 94/100</span>
+            </div>
+            <ul class="check-list">
+              <li>Disable production source maps (<code>productionBrowserSourceMaps: false</code>) &amp; <code>X-Powered-By</code>.</li>
+              <li>Strip server secrets (<code>service_role</code>, <code>sk_live_</code>, LLM keys) from <code>NEXT_PUBLIC_*</code> / <code>VITE_*</code> bundles.</li>
+              <li>Enable &amp; force RLS on every <code>public.*</code> Supabase table with <code>(select auth.uid())</code> policies.</li>
+              <li>Ship HSTS preload, CSP (<code>frame-ancestors 'none'</code>), <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, and <code>Referrer-Policy</code>.</li>
+            </ul>
+            <div class="pillar-links">
+              <a href="https://shipbastion.com/tools/supabase-rls-checker">Supabase RLS Checker →</a>
+              <a href="https://shipbastion.com/tools/sourcemap-checker">SourceMap Checker →</a>
+              <a href="https://shipbastion.com/tools/headers">Headers Checker →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <h3 class="pillar-title">2. Email Deliverability (SPF, DKIM &amp; DMARC)</h3>
+              <span class="pillar-score">38 → 96/100</span>
+            </div>
+            <ul class="check-list">
+              <li>Flatten SPF to stay strictly &le; 10 DNS lookups (prevents silent RFC 7208 <code>PermError</code>).</li>
+              <li>Publish exactly one <code>v=spf1</code> TXT record and align DKIM across every transactional ESP.</li>
+              <li>Upgrade <code>_dmarc</code> from <code>p=none</code> to <code>p=quarantine</code> / <code>p=reject</code> with <code>rua=</code> XML reporting.</li>
+              <li>Lock parked/non-sending domains with <code>v=spf1 -all</code> and <code>p=reject</code> to block spoofing.</li>
+            </ul>
+            <div class="pillar-links">
+              <a href="https://shipbastion.com/tools/spf-flattener">SPF Flattener →</a>
+              <a href="https://shipbastion.com/tools/dmarc-analyzer">DMARC Analyzer →</a>
+              <a href="https://shipbastion.com/tools/header-analyzer">Email Header Analyzer →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <h3 class="pillar-title">3. AI Search &amp; GEO Readiness (/llms.txt)</h3>
+              <span class="pillar-score">44 → 91/100</span>
+            </div>
+            <ul class="check-list">
+              <li>Serve a factual <code>/llms.txt</code> as <code>200 OK</code> UTF-8 plain text (prevent SPA HTML soft-404 rewrites).</li>
+              <li>Permit <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>ClaudeBot</code> &amp; <code>GPTBot</code> in <code>robots.txt</code> and edge WAF rules.</li>
+              <li>Declare <code>Sitemap:</code> in <code>robots.txt</code> and verify <code>/sitemap.xml</code> returns valid XML.</li>
+              <li>Add clean Schema.org JSON-LD (<code>SoftwareApplication</code> / <code>Organization</code>) and canonical URLs.</li>
+            </ul>
+            <div class="pillar-links">
+              <a href="https://shipbastion.com/tools/ai-crawler-check">AI Crawler &amp; llms.txt Checker →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <h3 class="pillar-title">4. TLS Transport, Cursor Rules &amp; CI Gates</h3>
+              <span class="pillar-score">68 → 95/100</span>
+            </div>
+            <ul class="check-list">
+              <li>Redirect port 80 permanently (<code>301</code>/<code>308</code>) to HTTPS — never answer plaintext HTTP <code>200</code>.</li>
+              <li>Drop <code>.cursor/rules/shipbastion-prelaunch.mdc</code> into your repo to prevent regressions at write time.</li>
+              <li>Gate every pull request with <code>shipbastion/shipbastion-action@v1</code> in 5 lines of YAML.</li>
+              <li>Connect Remote MCP (<code>https://api.shipbastion.com/mcp</code>) in Cursor, Claude Code, or Windsurf.</li>
+            </ul>
+            <div class="pillar-links">
+              <a href="https://github.com/shipbastion/shipbastion-action">GitHub Action →</a>
+              <a href="https://github.com/shipbastion/shipbastion-mcp">MCP Server &amp; CLI →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates">
+      <div class="container">
+        <div class="section-kicker">MIT Drop-In Configs</div>
+        <h2>Copy-paste production templates</h2>
+        <p class="section-lead">
+          All full templates live in <a href="https://github.com/shipbastion/vibe-coded-launch-checklist">shipbastion/vibe-coded-launch-checklist</a>. Grab any snippet below directly.
+        </p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="cursor">.cursor/rules/shipbastion-prelaunch.mdc</button>
+          <button class="tab-btn" type="button" data-tab="gha">workflows/shipbastion-prelaunch.yml</button>
+          <button class="tab-btn" type="button" data-tab="next">next.config.mjs</button>
+          <button class="tab-btn" type="button" data-tab="rls">supabase-rls-lockdown.sql</button>
+          <button class="tab-btn" type="button" data-tab="llms">public/llms.txt</button>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-bar">
+            <span id="code-filename">.cursor/rules/shipbastion-prelaunch.mdc</span>
+            <button class="copy-btn" type="button" id="copy-btn">Copy snippet</button>
+          </div>
+
+          <pre class="code-pane active" data-pane="cursor" data-file=".cursor/rules/shipbastion-prelaunch.mdc"><code>---
+description: ShipBastion Pre-Launch Security, Supabase RLS, DMARC &amp; AI Search Guardrails
+globs: ["**/*"]
+alwaysApply: true
+---
+1. Never put SUPABASE_SERVICE_ROLE_KEY, sk_live_, OPENAI_API_KEY, or DB URLs in NEXT_PUBLIC_* / VITE_*.
+2. Set productionBrowserSourceMaps: false (Next.js) or build.sourcemap: false (Vite).
+3. Every public.* Supabase table MUST enable RLS + explicit (select auth.uid()) policies; REVOKE anon on private tables.
+4. Ship HSTS preload, CSP (frame-ancestors 'none'; object-src 'none'), nosniff, X-Frame-Options: DENY, Referrer-Policy.
+5. Serve public/llms.txt as 200 text/plain (never SPA HTML soft-404) &amp; allow OAI-SearchBot/PerplexityBot/ClaudeBot.
+6. Audit before deploy via https://api.shipbastion.com/mcp or shipbastion/shipbastion-action@v1.</code></pre>
+
+          <pre class="code-pane" data-pane="gha" data-file="workflows/shipbastion-prelaunch.yml (copy to .github/workflows/)"><code>name: ShipBastion Pre-Launch Audit
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: shipbastion/shipbastion-action@v1
+        with:
+          url: https://yourapp.com
+          fail-below-grade: C
+          comment-pr: true</code></pre>
+
+          <pre class="code-pane" data-pane="next" data-file="templates/next.config.mjs"><code>/** @type {import('next').NextConfig} */
+const nextConfig = {
+  productionBrowserSourceMaps: false,
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
+        ]
+      }
+    ];
+  }
+};
+export default nextConfig;</code></pre>
+
+          <pre class="code-pane" data-pane="rls" data-file="templates/supabase-rls-lockdown.sql"><code>-- 1) Audit any public table missing Row-Level Security (must return 0 rows)
+SELECT schemaname, tablename FROM pg_tables
+WHERE schemaname = 'public' AND rowsecurity = false;
+
+-- 2) Lock down private user profiles
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.profiles FORCE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.profiles FROM anon;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.profiles TO authenticated;
+
+CREATE POLICY "profiles_select_own"
+  ON public.profiles FOR SELECT TO authenticated
+  USING ((select auth.uid()) = id);</code></pre>
+
+          <pre class="code-pane" data-pane="llms" data-file="templates/llms.txt"><code># YourApp
+
+&gt; One-sentence factual summary of what YourApp does, who it serves, and https://yourdomain.com.
+
+## Core Pages
+- [Homepage](https://yourdomain.com/): Product overview and live interactive demo.
+- [Documentation](https://yourdomain.com/docs): Quickstart, API reference, and integrations.
+- [Pricing](https://yourdomain.com/pricing): Free tier, paid plans, and enterprise details.
+- [Security](https://yourdomain.com/security): Headers, encryption, and disclosure policy.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="alt">
+      <div class="container">
+        <div class="section-kicker">Zero Signup · Passive &amp; Read-Only</div>
+        <h2>7 Free ShipBastion Developer Utilities</h2>
+        <p class="section-lead">
+          Verify every line of this checklist live on your production domain — free, instant, no login, in 8 native languages.
+        </p>
+
+        <div class="tools-grid">
+          <a class="tool-card" href="https://shipbastion.com/tools/supabase-rls-checker">
+            <div>
+              <h3>Supabase RLS Checker</h3>
+              <p>Detects exposed client <code>anon</code> keys, public PostgREST schemas, and unguarded table read risk.</p>
+            </div>
+            <span class="tool-cta">Check Supabase RLS →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/sourcemap-checker">
+            <div>
+              <h3>SourceMap &amp; JS Leak Checker</h3>
+              <p>Finds public <code>.js.map</code> source maps and leaked Stripe, OpenAI, or Supabase secrets in bundles.</p>
+            </div>
+            <span class="tool-cta">Scan JS Bundles →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/headers">
+            <div>
+              <h3>Security Headers Checker</h3>
+              <p>Grades HSTS preload, CSP AST, XFO, XCTO, Referrer-Policy, Permissions-Policy, and TLS 443.</p>
+            </div>
+            <span class="tool-cta">Grade HTTP Headers →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/ai-crawler-check">
+            <div>
+              <h3>AI Crawler &amp; /llms.txt Check</h3>
+              <p>Validates <code>/llms.txt</code> (catching SPA HTML soft-404s) and tests ChatGPT, Claude &amp; Perplexity bots.</p>
+            </div>
+            <span class="tool-cta">Test AI Search →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/spf-flattener">
+            <div>
+              <h3>SPF 10-Lookup Flattener</h3>
+              <p>Resolves recursive SPF includes to prevent RFC 7208 <code>PermError</code> and outputs clean CIDR records.</p>
+            </div>
+            <span class="tool-cta">Flatten SPF Record →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/dmarc-analyzer">
+            <div>
+              <h3>DMARC RUA Report Analyzer</h3>
+              <p>Parses aggregate XML reports into pass rates, failing sender IPs, and a safe <code>p=reject</code> plan.</p>
+            </div>
+            <span class="tool-cta">Analyze DMARC XML →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/header-analyzer">
+            <div>
+              <h3>Email Header Analyzer</h3>
+              <p>Inspects raw SMTP hops, sending IP reputation, SPF/DKIM/DMARC alignment, and DNSBL status.</p>
+            </div>
+            <span class="tool-cta">Inspect Email Headers →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/benchmarks/100-indie-apps">
+            <div>
+              <h3>2026 100-App Benchmark</h3>
+              <p>Compare your domain's 4-pillar score live against 100 audited indie &amp; AI-built apps.</p>
+            </div>
+            <span class="tool-cta">View Full Study →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com">
+            <div>
+              <h3>Full 4-Pillar Launch Audit</h3>
+              <p>One 30-second passive scan covering Security, Email DNS, AI Search, Brand &amp; Fix Pack export.</p>
+            </div>
+            <span class="tool-cta">Open ShipBastion →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">Open-Source Ecosystem &amp; Video Walkthroughs</div>
+        <h2>Automate launch hygiene in GitHub Actions, Cursor &amp; Claude</h2>
+        <p class="section-lead">
+          Everything in the ShipBastion open-source hub is MIT-licensed and zero-dependency.
+        </p>
+
+        <div class="eco-grid">
+          <div class="eco-card">
+            <h3>GitHub Action CI Gate</h3>
+            <p>Zero-dependency Node 20 action that posts PR summaries and fails builds below your target letter grade.</p>
+            <p><a href="https://github.com/shipbastion/shipbastion-action"><strong>shipbastion/shipbastion-action@v1 →</strong></a></p>
+          </div>
+          <div class="eco-card">
+            <h3>Official MCP Server &amp; CLI</h3>
+            <p>One-click Remote Streamable HTTP (<code>https://api.shipbastion.com/mcp</code>) + local stdio CLI for Cursor, Claude Code &amp; Windsurf.</p>
+            <p><a href="https://github.com/shipbastion/shipbastion-mcp"><strong>shipbastion/shipbastion-mcp →</strong></a></p>
+          </div>
+          <div class="eco-card">
+            <h3>@ShipBastion YouTube Guides</h3>
+            <ul class="video-list">
+              <li><a href="https://youtube.com/shorts/E04E_xEnZP0">▶ 60s Live Demo: Pre-Launch Audit</a></li>
+              <li><a href="https://www.youtube.com/watch?v=_JVPpd24szI">▶ Cursor &amp; Lovable API Key &amp; RLS Fixes (4:12)</a></li>
+              <li><a href="https://www.youtube.com/watch?v=6ALu1-PxCC8">▶ Fix Gmail Spam: DMARC, SPF &amp; DKIM (3:20)</a></li>
+              <li><a href="https://www.youtube.com/watch?v=R2EB_D9RQXY">▶ Write /llms.txt &amp; Unblock AI Crawlers (3:00)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong><a href="https://shipbastion.com">ShipBastion</a></strong> · MIT Code License · Benchmark dataset licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (canonical source:
+        <a href="https://shipbastion.com/benchmarks/100-indie-apps">shipbastion.com/benchmarks/100-indie-apps</a>).
+      </div>
+      <div class="footer-links">
+        <a href="https://shipbastion.com">Website</a>
+        <a href="https://github.com/shipbastion">GitHub Org</a>
+        <a href="https://www.youtube.com/@ShipBastion">YouTube</a>
+        <a href="https://x.com/ShipBastion">X (@ShipBastion)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panes = document.querySelectorAll('.code-pane');
+      var fileLabel = document.getElementById('code-filename');
+      var copyBtn = document.getElementById('copy-btn');
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          panes.forEach(function (p) {
+            var match = p.getAttribute('data-pane') === target;
+            p.classList.toggle('active', match);
+            if (match && fileLabel) {
+              fileLabel.textContent = p.getAttribute('data-file') || '';
+            }
+          });
+          if (copyBtn) copyBtn.textContent = 'Copy snippet';
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var active = document.querySelector('.code-pane.active code');
+          if (!active || !navigator.clipboard) return;
+          navigator.clipboard.writeText(active.textContent || '').then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy snippet'; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

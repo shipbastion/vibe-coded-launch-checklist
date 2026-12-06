@@ -1,0 +1,55 @@
+# Drop this workflow into `.github/workflows/shipbastion-prelaunch.yml` in your repo.
+# Set the repository variable `SHIPBASTION_TARGET_URL` (Settings -> Secrets and variables -> Actions -> Variables)
+# or replace the fallback URL below with your own production or preview domain.
+#
+# Docs & Action Source: https://github.com/shipbastion/shipbastion-action
+# Free Zero-Signup Scanner: https://shipbastion.com
+
+name: ShipBastion Pre-Launch Audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly drift check every Monday at 09:00 UTC (headers, TLS, DMARC, /llms.txt)
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Public URL or domain to audit (e.g. https://yourapp.com)'
+        required: false
+        default: ''
+      fail-below-grade:
+        description: 'Minimum passing letter grade (A+ through F)'
+        required: false
+        default: 'C'
+
+permissions:
+  contents: read
+  pull-requests: write # Required only when comment-pr is true
+
+jobs:
+  launch-readiness-gate:
+    name: 4-Pillar Security, DMARC & AI Search Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run ShipBastion passive launch audit
+        id: shipbastion
+        uses: shipbastion/shipbastion-action@v1
+        with:
+          url: ${{ inputs.url || vars.SHIPBASTION_TARGET_URL || 'https://shipbastion.com' }}
+          fail-below-grade: ${{ inputs.fail-below-grade || 'C' }}
+          comment-pr: ${{ github.event_name == 'pull_request' }}
+          # Optional: add SHIPBASTION_API_KEY (sb_live_*) in repo secrets for full Pro CI findings
+          api-key: ${{ secrets.SHIPBASTION_API_KEY }}
+          timeout-ms: 30000
+
+      - name: Print audit summary outputs
+        if: always()
+        run: |
+          echo "Grade:    ${{ steps.shipbastion.outputs.grade }}"
+          echo "Score:    ${{ steps.shipbastion.outputs.score }}/100"
+          echo "Critical: ${{ steps.shipbastion.outputs.critical-count }}"
+          echo "High:     ${{ steps.shipbastion.outputs.high-count }}"
+          echo "Report:   ${{ steps.shipbastion.outputs.report-url }}"

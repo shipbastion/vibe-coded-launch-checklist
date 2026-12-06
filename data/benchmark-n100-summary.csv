@@ -1,0 +1,37 @@
+category,metric_id,metric_label,value,unit,cohort_n,notes,license,canonical_source
+headline,missing_enforcing_dmarc,Missing enforcing DMARC (no record or p=none only),77,percent,100,"44% missing _dmarc entirely + 33% stuck on p=none",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+headline,missing_llms_txt_ai_signals,Missing /llms.txt or AI search signals,61,percent,100,"Includes 8% returning SPA HTML 200 soft-404 shells on /llms.txt",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+headline,zero_core_security_headers,Ship 0/5 core HTTP security headers,40,percent,100,"Missing HSTS, CSP, clickjacking protection, nosniff, and Referrer-Policy",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+headline,legacy_tls_missing_hsts_preload,Legacy TLS or missing HSTS preload,34,percent,100,"Transport hardening gap across newly launched indie domains",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+headline,exposed_sourcemap_client_leaks,Exposed public .js.map or client bundle leaks,29,percent,100,"Public production source maps or exposed client bundle credentials",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+headline,pass_all_4_pillars,Pass all 4 pre-launch pillars together,3,percent,100,"Composite readiness score >= 92/100 across all 4 launch pillars",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+composite,indie_median_score,Vibe-coded & indie median launch readiness score,51,score_of_100,100,"Median composite score across all 4 pillars",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+composite,top_3_pct_score,Top 3% production-ready cohort composite score,92,score_of_100,100,"Production-ready cohort passing all 4 launch gates",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_median,pillar_security_median,Web Security & JS Bundles (Indie Median),54,score_of_100,100,"Top 3% cohort scores 94/100 (+40 pt gap)",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_top3,pillar_security_top3,Web Security & JS Bundles (Top 3% Cohort),94,score_of_100,100,"Strict CSP + HSTS preload, source maps off, zero leaks, RLS locked",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_median,pillar_email_median,Email Auth SPF/DKIM/DMARC (Indie Median),38,score_of_100,100,"Top 3% cohort scores 96/100 (+58 pt gap)",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_top3,pillar_email_top3,Email Auth SPF/DKIM/DMARC (Top 3% Cohort),96,score_of_100,100,"p=quarantine/reject, aligned DKIM + SPF <= 10 lookups, clean DNSBLs",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_median,pillar_ai_geo_median,AI Search / GEO llms.txt + WAF (Indie Median),44,score_of_100,100,"Top 3% cohort scores 91/100 (+47 pt gap)",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_top3,pillar_ai_geo_top3,AI Search / GEO llms.txt + WAF (Top 3% Cohort),91,score_of_100,100,"Valid /llms.txt + JSON-LD + search crawlers allowed",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_median,pillar_tls_brand_median,TLS Brand & Transport Hygiene (Indie Median),68,score_of_100,100,"Top 3% cohort scores 95/100 (+27 pt gap)",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+pillar_top3,pillar_tls_brand_top3,TLS Brand & Transport Hygiene (Top 3% Cohort),95,score_of_100,100,"TLS 1.3 + HSTS preload, clean canonical redirects, handles secured",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,dmarc_missing,DMARC record completely absent,44,percent,100,"No _dmarc TXT record published",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,dmarc_p_none,DMARC monitor-only (p=none),33,percent,100,"Unenforced policy; spoofed mail still accepted",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,dmarc_p_quarantine,DMARC enforcing (p=quarantine),13,percent,100,"Failing mail routed to spam/quarantine",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,dmarc_p_reject,DMARC strictly enforcing (p=reject),10,percent,100,"Failing spoofed mail rejected at SMTP edge",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,spf_present,SPF TXT record present,69,percent,100,"58% ~all, 9% -all, 1% redirect, 1% ?all",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+email_dns,spf_plus_enforced_dmarc,Spoof-protected (SPF + enforcing DMARC),17,percent,100,"Both valid SPF and DMARC p=quarantine or p=reject",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,http_redirects_https,HTTP port 80 redirects to HTTPS,83,percent,100,"15% serve plaintext HTTP 200 OK",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,hsts_present,Strict-Transport-Security header present,38,percent,100,"Only 5% include HSTS preload directive",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,csp_present,Content-Security-Policy header present,25,percent,100,"75% ship with zero CSP",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,clickjacking_protected,Clickjacking protection (XFO or frame-ancestors),33,percent,100,"67% vulnerable to iframe clickjacking",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,xcto_nosniff,X-Content-Type-Options: nosniff present,43,percent,100,"57% missing MIME-sniffing protection",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,referrer_policy_present,Referrer-Policy header present,39,percent,100,"61% omit Referrer-Policy",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+security_headers,all_5_headers_present,All 5 core HTTP security headers present,13,percent,100,"Average core header score across cohort: 1.78 / 5",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,robots_txt_present,Valid robots.txt present,77,percent,100,"58% declare Sitemap directive inside robots.txt",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,sitemap_xml_present,Valid sitemap.xml present,60,percent,100,"4% return SPA HTML soft-404 on /sitemap.xml",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,json_ld_present,Valid Schema.org JSON-LD present,45,percent,100,"55% lack structured entity markup",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,oai_searchbot_allowed,OAI-SearchBot allowed in robots.txt,100,percent,100,"12% explicitly allowed, 88% allowed by default",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,perplexitybot_allowed,PerplexityBot allowed in robots.txt,100,percent,100,"10% explicitly allowed, 90% allowed by default",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,gptbot_allowed,GPTBot allowed in robots.txt,94,percent,100,"6% explicitly disallow GPTBot",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps
+ai_search,claudebot_allowed,ClaudeBot allowed in robots.txt,94,percent,100,"6% explicitly disallow ClaudeBot",CC BY 4.0,https://shipbastion.com/benchmarks/100-indie-apps

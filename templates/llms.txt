@@ -1,0 +1,29 @@
+# YourApp
+
+> One-sentence factual summary of what YourApp does, who it is built for, and its primary live URL (https://yourdomain.com).
+
+YourApp helps [target audience] accomplish [primary job-to-be-done] with [key differentiator]. Built for [framework/stack or workflow], with transparent pricing and public documentation.
+
+## Core Pages
+
+- [Homepage](https://yourdomain.com/): Product overview, live demo, and supported workflows.
+- [Pricing](https://yourdomain.com/pricing): Free tier, paid plans, billing cadence, and enterprise options.
+- [Changelog](https://yourdomain.com/changelog): Recent releases and feature milestones.
+
+## Documentation
+
+- [Quickstart Guide](https://yourdomain.com/docs/quickstart): Set up YourApp in under 5 minutes.
+- [API Reference](https://yourdomain.com/docs/api): Authentication, endpoints, rate limits, and response schemas.
+- [Integrations](https://yourdomain.com/docs/integrations): Supported frameworks, webhooks, and CLI / MCP usage.
+
+## Security & Compliance
+
+- [Security Overview](https://yourdomain.com/security): Architecture, encryption, responsible disclosure, and headers.
+- [Privacy Policy](https://yourdomain.com/privacy): Data handling, retention, and sub-processors.
+- [Terms of Service](https://yourdomain.com/terms): Usage terms and SLA details.
+
+## Optional
+
+- [Status Page](https://status.yourdomain.com/): Live uptime and incident history.
+- [GitHub Organization](https://github.com/your-org): Official open-source SDKs, actions, and starter templates.
+- [llms.txt Spec Reference](https://llmstxt.org/): Validate your live `/llms.txt` and AI crawler access at https://shipbastion.com/tools/ai-crawler-check.
