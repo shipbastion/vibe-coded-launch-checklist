@@ -29,6 +29,7 @@ In December 2026, ShipBastion ran passive, read-only audits across **100 live ne
 The anonymized summary dataset is published in this repository under **CC BY 4.0**:
 - JSON: [`data/benchmark-n100-summary.json`](./data/benchmark-n100-summary.json)
 - CSV: [`data/benchmark-n100-summary.csv`](./data/benchmark-n100-summary.csv)
+- Dedicated Open Dataset Repository & Explorer: **[`shipbastion/indie-saas-security-dataset`](https://github.com/shipbastion/indie-saas-security-dataset)** ([Interactive Explorer](https://shipbastion.github.io/indie-saas-security-dataset/))
 - Canonical Study & Live Domain Comparison: **[https://shipbastion.com/benchmarks/100-indie-apps](https://shipbastion.com/benchmarks/100-indie-apps)**
 
 ---
@@ -58,7 +59,7 @@ Every file in this repository is **MIT-licensed** and ready to paste straight in
 - [ ] **Lock down Supabase Row-Level Security (RLS)**: run the audit queries in [`templates/supabase-rls-lockdown.sql`](./templates/supabase-rls-lockdown.sql) so zero `public.*` tables lack RLS and private tables revoke `anon` access.
 - [ ] **Ship all 5 core HTTP security headers**: `Strict-Transport-Security` (`max-age=63072000; includeSubDomains; preload`), `Content-Security-Policy` (with `frame-ancestors 'none'` and `object-src 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy: strict-origin-when-cross-origin`.
 - [ ] **Block dotfiles & debug leaks**: ensure `/.env`, `/.git/config`, `/.DS_Store`, and backup dumps return `404`/`403` and `X-Powered-By` is stripped.
-- [ ] **Verify free (zero signup)**: [Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker) · [SourceMap & JS Leak Checker](https://shipbastion.com/tools/sourcemap-checker) · [HTTP Security Headers Checker](https://shipbastion.com/tools/headers)
+- [ ] **Verify free (zero signup)**: [Vibe App Pre-Launch Audit](https://shipbastion.com/tools/vibe-app-audit) · [Supabase RLS Checker](https://shipbastion.com/tools/supabase-rls-checker) · [Firebase Rules Checker](https://shipbastion.com/tools/firebase-rules-checker) · [SourceMap & JS Leak Checker](https://shipbastion.com/tools/sourcemap-checker) · [Next.js CSP Builder](https://shipbastion.com/tools/nextjs-csp-builder) · [HTTP Security Headers Checker](https://shipbastion.com/tools/headers)
 
 ---
 
@@ -87,7 +88,7 @@ Every file in this repository is **MIT-licensed** and ready to paste straight in
 - [ ] **Check `robots.txt` & WAF rules for AI search crawlers**: ensure `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, and `GPTBot` are not unintentionally blocked by Cloudflare managed bot defaults or wildcard `Disallow` rules.
 - [ ] **Declare `Sitemap:` inside `/robots.txt`** and verify `/sitemap.xml` returns valid XML (`200 OK`, no HTML fallback).
 - [ ] **Ship valid Schema.org JSON-LD** (`SoftwareApplication`, `Organization`, `WebSite`, `FAQPage`) plus complete Open Graph (`og:title`, `og:description`, `og:image`) and `<link rel="canonical">`.
-- [ ] **Verify free (zero signup)**: [AI Crawler & `/llms.txt` Checker](https://shipbastion.com/tools/ai-crawler-check)
+- [ ] **Verify free (zero signup)**: [AI Crawler & `/llms.txt` Checker](https://shipbastion.com/tools/ai-crawler-check) · [`/llms.txt` Generator](https://shipbastion.com/tools/llms-txt-generator)
 
 ---
 
@@ -103,20 +104,33 @@ Every file in this repository is **MIT-licensed** and ready to paste straight in
 
 ---
 
-## 7 Free Zero-Signup ShipBastion Developer Tools
+## 11 Free Zero-Signup ShipBastion Developer Tools & Playbooks
 
 Run any passive check in seconds — no account, no SDK, no intrusive payloads — available natively in **8 languages (`EN · FR · ES · PT · 日本語 · 한국어 · 繁體中文 · 简体中文`)**:
 
 | Free Tool | What It Checks | Direct Link |
 | :--- | :--- | :--- |
+| **Vibe App Pre-Launch Audit** | End-to-end launch scan tailored for Cursor, Lovable, Bolt, v0 & Next.js apps | [shipbastion.com/tools/vibe-app-audit](https://shipbastion.com/tools/vibe-app-audit) |
 | **Supabase RLS Checker** | Passive `anon` key detection, exposed PostgREST schemas & open table risk | [shipbastion.com/tools/supabase-rls-checker](https://shipbastion.com/tools/supabase-rls-checker) |
+| **Firebase Rules Checker** | Passive audit of public Firestore & Realtime Database read/write rules | [shipbastion.com/tools/firebase-rules-checker](https://shipbastion.com/tools/firebase-rules-checker) |
 | **SourceMap & JS Leak Checker** | Public `.js.map` source maps & leaked client-bundle secrets | [shipbastion.com/tools/sourcemap-checker](https://shipbastion.com/tools/sourcemap-checker) |
+| **Next.js CSP Builder** | Generates hardened, non-breaking Content-Security-Policy configs for `next.config.mjs` | [shipbastion.com/tools/nextjs-csp-builder](https://shipbastion.com/tools/nextjs-csp-builder) |
 | **Security Headers Checker** | HSTS, CSP AST, XFO, XCTO, Referrer-Policy, Permissions-Policy & TLS 443 | [shipbastion.com/tools/headers](https://shipbastion.com/tools/headers) |
 | **AI Crawler & `/llms.txt` Check** | `/llms.txt` validation (catches SPA soft-404s) & AI search bot access | [shipbastion.com/tools/ai-crawler-check](https://shipbastion.com/tools/ai-crawler-check) |
+| **`/llms.txt` Generator** | Generates spec-compliant `llmstxt.org` Markdown maps for ChatGPT, Perplexity & Claude | [shipbastion.com/tools/llms-txt-generator](https://shipbastion.com/tools/llms-txt-generator) |
 | **SPF 10-Lookup Flattener** | Recursive SPF lookup counter (`PermError` detection) & clean CIDR flattening | [shipbastion.com/tools/spf-flattener](https://shipbastion.com/tools/spf-flattener) |
 | **DMARC RUA Report Analyzer** | Parses DMARC XML reports for pass rates, failing IPs & rollout plan | [shipbastion.com/tools/dmarc-analyzer](https://shipbastion.com/tools/dmarc-analyzer) |
 | **Email Header Analyzer** | Traces SMTP hops, sending IP, SPF/DKIM/DMARC alignment & DNSBLs | [shipbastion.com/tools/header-analyzer](https://shipbastion.com/tools/header-analyzer) |
+| **Copy-Paste Fix Playbooks** | Remediation snippets across web security, BaaS RLS, DMARC & GEO | [shipbastion.com/fix](https://shipbastion.com/fix) |
+| **Scanner Alternatives** | Feature & pricing comparisons across pre-launch security & DMARC scanners | [shipbastion.com/alternatives](https://shipbastion.com/alternatives) |
 | **Full 4-Pillar Launch Audit** | Complete 30-second passive score + 100-App Benchmark comparison | [shipbastion.com/benchmarks/100-indie-apps](https://shipbastion.com/benchmarks/100-indie-apps) |
+
+### Sibling ShipBastion Open-Source Repositories
+
+- **[`shipbastion/indie-saas-security-dataset`](https://github.com/shipbastion/indie-saas-security-dataset)** ([Interactive Explorer](https://shipbastion.github.io/indie-saas-security-dataset/)) — Anonymized CC BY 4.0 `N=100` security, DMARC & AI search dataset + verification CLI
+- **[`shipbastion/cartverdict-gmc-500px-checklist`](https://github.com/shipbastion/cartverdict-gmc-500px-checklist)** ([Interactive Guide](https://shipbastion.github.io/cartverdict-gmc-500px-checklist/)) — 2026–2027 Google Merchant Center `500x500px` product image & 18-point misrepresentation checklist (Shopify Liquid JSON-LD + zero-dep Node image auditor for [CartVerdict](https://cartverdict.shipbastion.com))
+- **[`shipbastion/shipbastion-mcp`](https://github.com/shipbastion/shipbastion-mcp)** — Zero-dependency MCP server & CLI (`https://api.shipbastion.com/mcp`)
+- **[`shipbastion/shipbastion-action`](https://github.com/shipbastion/shipbastion-action)** — Official GitHub Action CI gate (`shipbastion/shipbastion-action@v1`)
 
 ---
 

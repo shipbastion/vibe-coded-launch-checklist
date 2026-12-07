@@ -22,7 +22,7 @@
         "description": "MIT open-source pre-launch hardening checklist, Cursor rules, GitHub Action workflow, and hardened Next.js, Vercel, Supabase RLS, and /llms.txt templates backed by ShipBastion's N=100 empirical benchmark.",
         "url": "https://shipbastion.github.io/vibe-coded-launch-checklist/",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-07",
         "author": {
           "@type": "Organization",
           "name": "ShipBastion",
@@ -642,7 +642,8 @@
         <a href="#benchmark">N=100 Data</a>
         <a href="#checklist">4-Pillar Checklist</a>
         <a href="#templates">Drop-In Templates</a>
-        <a href="#tools">7 Free Tools</a>
+        <a href="#tools">Free Tools</a>
+        <a href="https://shipbastion.com/fix">Fix Guides</a>
         <a href="https://github.com/shipbastion/vibe-coded-launch-checklist">GitHub Repo</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="https://shipbastion.com/benchmarks/100-indie-apps">Run Free 30s Audit →</a>
@@ -806,9 +807,12 @@
               <li>Ship HSTS preload, CSP (<code>frame-ancestors 'none'</code>), <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, and <code>Referrer-Policy</code>.</li>
             </ul>
             <div class="pillar-links">
-              <a href="https://shipbastion.com/tools/supabase-rls-checker">Supabase RLS Checker →</a>
-              <a href="https://shipbastion.com/tools/sourcemap-checker">SourceMap Checker →</a>
-              <a href="https://shipbastion.com/tools/headers">Headers Checker →</a>
+              <a href="https://shipbastion.com/tools/vibe-app-audit">Vibe App Audit →</a>
+              <a href="https://shipbastion.com/tools/supabase-rls-checker">Supabase RLS →</a>
+              <a href="https://shipbastion.com/tools/firebase-rules-checker">Firebase Rules →</a>
+              <a href="https://shipbastion.com/tools/sourcemap-checker">SourceMaps →</a>
+              <a href="https://shipbastion.com/tools/nextjs-csp-builder">Next.js CSP →</a>
+              <a href="https://shipbastion.com/tools/headers">Headers →</a>
             </div>
           </article>
 
@@ -843,6 +847,7 @@
             </ul>
             <div class="pillar-links">
               <a href="https://shipbastion.com/tools/ai-crawler-check">AI Crawler &amp; llms.txt Checker →</a>
+              <a href="https://shipbastion.com/tools/llms-txt-generator">/llms.txt Generator →</a>
             </div>
           </article>
 
@@ -967,12 +972,20 @@ CREATE POLICY "profiles_select_own"
     <section id="tools" class="alt">
       <div class="container">
         <div class="section-kicker">Zero Signup · Passive &amp; Read-Only</div>
-        <h2>7 Free ShipBastion Developer Utilities</h2>
+        <h2>Free ShipBastion Developer Utilities &amp; Remediation Guides</h2>
         <p class="section-lead">
-          Verify every line of this checklist live on your production domain — free, instant, no login, in 8 native languages.
+          Verify every line of this checklist live on your production domain — free, instant, no login, in 8 native languages — or browse copy-paste fixes on <a href="https://shipbastion.com/fix">shipbastion.com/fix</a> and <a href="https://shipbastion.com/alternatives">shipbastion.com/alternatives</a>.
         </p>
 
         <div class="tools-grid">
+          <a class="tool-card" href="https://shipbastion.com/tools/vibe-app-audit">
+            <div>
+              <h3>Vibe App Pre-Launch Audit</h3>
+              <p>One-click passive audit tailored for Cursor, Lovable, Bolt, v0 &amp; Next.js apps before launch day.</p>
+            </div>
+            <span class="tool-cta">Run Vibe App Audit →</span>
+          </a>
+
           <a class="tool-card" href="https://shipbastion.com/tools/supabase-rls-checker">
             <div>
               <h3>Supabase RLS Checker</h3>
@@ -981,12 +994,28 @@ CREATE POLICY "profiles_select_own"
             <span class="tool-cta">Check Supabase RLS →</span>
           </a>
 
+          <a class="tool-card" href="https://shipbastion.com/tools/firebase-rules-checker">
+            <div>
+              <h3>Firebase Rules Checker</h3>
+              <p>Checks public Firestore and Realtime Database endpoints for overly permissive read/write rules.</p>
+            </div>
+            <span class="tool-cta">Check Firebase Rules →</span>
+          </a>
+
           <a class="tool-card" href="https://shipbastion.com/tools/sourcemap-checker">
             <div>
               <h3>SourceMap &amp; JS Leak Checker</h3>
               <p>Finds public <code>.js.map</code> source maps and leaked Stripe, OpenAI, or Supabase secrets in bundles.</p>
             </div>
             <span class="tool-cta">Scan JS Bundles →</span>
+          </a>
+
+          <a class="tool-card" href="https://shipbastion.com/tools/nextjs-csp-builder">
+            <div>
+              <h3>Next.js CSP Builder</h3>
+              <p>Generates a hardened, non-breaking Content-Security-Policy header ready for <code>next.config.mjs</code>.</p>
+            </div>
+            <span class="tool-cta">Build Next.js CSP →</span>
           </a>
 
           <a class="tool-card" href="https://shipbastion.com/tools/headers">
@@ -1005,6 +1034,14 @@ CREATE POLICY "profiles_select_own"
             <span class="tool-cta">Test AI Search →</span>
           </a>
 
+          <a class="tool-card" href="https://shipbastion.com/tools/llms-txt-generator">
+            <div>
+              <h3>/llms.txt Generator</h3>
+              <p>Generates a clean <code>llmstxt.org</code> Markdown map for ChatGPT Search, Perplexity, and Claude.</p>
+            </div>
+            <span class="tool-cta">Generate /llms.txt →</span>
+          </a>
+
           <a class="tool-card" href="https://shipbastion.com/tools/spf-flattener">
             <div>
               <h3>SPF 10-Lookup Flattener</h3>
@@ -1021,28 +1058,20 @@ CREATE POLICY "profiles_select_own"
             <span class="tool-cta">Analyze DMARC XML →</span>
           </a>
 
-          <a class="tool-card" href="https://shipbastion.com/tools/header-analyzer">
+          <a class="tool-card" href="https://shipbastion.com/fix">
             <div>
-              <h3>Email Header Analyzer</h3>
-              <p>Inspects raw SMTP hops, sending IP reputation, SPF/DKIM/DMARC alignment, and DNSBL status.</p>
+              <h3>Copy-Paste Fix Guides</h3>
+              <p>Production-tested remediation playbooks for Supabase RLS, DMARC, HSTS/CSP, and AI search crawlers.</p>
             </div>
-            <span class="tool-cta">Inspect Email Headers →</span>
+            <span class="tool-cta">Browse Fix Playbooks →</span>
           </a>
 
-          <a class="tool-card" href="https://shipbastion.com/benchmarks/100-indie-apps">
+          <a class="tool-card" href="https://shipbastion.com/alternatives">
             <div>
-              <h3>2026 100-App Benchmark</h3>
-              <p>Compare your domain's 4-pillar score live against 100 audited indie &amp; AI-built apps.</p>
+              <h3>Scanner Alternatives</h3>
+              <p>Side-by-side comparisons of passive security, DMARC, and AI search readiness tools for indie teams.</p>
             </div>
-            <span class="tool-cta">View Full Study →</span>
-          </a>
-
-          <a class="tool-card" href="https://shipbastion.com">
-            <div>
-              <h3>Full 4-Pillar Launch Audit</h3>
-              <p>One 30-second passive scan covering Security, Email DNS, AI Search, Brand &amp; Fix Pack export.</p>
-            </div>
-            <span class="tool-cta">Open ShipBastion →</span>
+            <span class="tool-cta">Compare Alternatives →</span>
           </a>
         </div>
       </div>
@@ -1061,11 +1090,17 @@ CREATE POLICY "profiles_select_own"
             <h3>GitHub Action CI Gate</h3>
             <p>Zero-dependency Node 20 action that posts PR summaries and fails builds below your target letter grade.</p>
             <p><a href="https://github.com/shipbastion/shipbastion-action"><strong>shipbastion/shipbastion-action@v1 →</strong></a></p>
+            <h3 style="margin-top:18px;">Open N=100 Dataset (CC BY 4.0)</h3>
+            <p>Interactive explorer, JSON/CSV tables &amp; Node verifier for the 100-app study.</p>
+            <p><a href="https://github.com/shipbastion/indie-saas-security-dataset"><strong>shipbastion/indie-saas-security-dataset →</strong></a></p>
           </div>
           <div class="eco-card">
             <h3>Official MCP Server &amp; CLI</h3>
             <p>One-click Remote Streamable HTTP (<code>https://api.shipbastion.com/mcp</code>) + local stdio CLI for Cursor, Claude Code &amp; Windsurf.</p>
             <p><a href="https://github.com/shipbastion/shipbastion-mcp"><strong>shipbastion/shipbastion-mcp →</strong></a></p>
+            <h3 style="margin-top:18px;">E-Commerce GMC 500×500px Checklist</h3>
+            <p>MIT Shopify JSON-LD Liquid snippet &amp; Node image auditor for Google's Jan 31, 2027 rule (<a href="https://cartverdict.shipbastion.com">CartVerdict</a>).</p>
+            <p><a href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist"><strong>shipbastion/cartverdict-gmc-500px-checklist →</strong></a></p>
           </div>
           <div class="eco-card">
             <h3>@ShipBastion YouTube Guides</h3>
@@ -1090,6 +1125,10 @@ CREATE POLICY "profiles_select_own"
       </div>
       <div class="footer-links">
         <a href="https://shipbastion.com">Website</a>
+        <a href="https://shipbastion.com/fix">Fix Guides</a>
+        <a href="https://shipbastion.com/alternatives">Alternatives</a>
+        <a href="https://github.com/shipbastion/indie-saas-security-dataset">N=100 Dataset</a>
+        <a href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist">GMC 500px Checklist</a>
         <a href="https://github.com/shipbastion">GitHub Org</a>
         <a href="https://www.youtube.com/@ShipBastion">YouTube</a>
         <a href="https://x.com/ShipBastion">X (@ShipBastion)</a>
